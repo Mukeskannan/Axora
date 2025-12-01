@@ -44,3 +44,7 @@ adminname.addEventListener('mouseout',()=>{
 ofau.style.transition='1s'
     
 })
+
+function shop(){
+    window.location.href="../Shopping/shop.html"
+}

@@ -1,373 +1,517 @@
-*{
-   padding: 0;
-   margin: 0;
-   user-select: none;
-  
+/* ── Reset ── */
+*, *::before, *::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  user-select: none;
 }
-body{
-     overflow-x: hidden;
-}
-.firsthalf{
-    width: 100vw;
-    height: 13vh;
-    background-color: rgb(180, 183, 183);
-    justify-content: left;
-    align-items: center;
-     display: flex;
-    flex-direction: row;
-    position: sticky;
-    top: 0;
-    
-    
-}
-.topHeader{
-     width: 100vw;
-    height: 13vh;
-    background-color: rgb(180, 183, 183);
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky; 
-    top: 0;
-    z-index: 999;
-    box-shadow: 5px 0 5px black;
-}
-#humburMenus{
-    cursor: pointer;
-    width: 3.6vw;
-    height:5.3vh;
-    background-color: rgb(233, 235, 237);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-evenly;
-    align-items: center;
-    border-radius: 20%;
-    margin-left: 10px;
-    box-shadow: 4px 4px 5px 0 black;
-}
-.humburMenu{
-    width: 2.6vw;
-    height: 1vh;
-    border-radius: 50px;
-    background-color: black;
-}
-.appLogo{
-    width: 4.7vw;
-    height: 9vh;
-    margin-left: 20px;
-    border-radius: 20%;
-    
-}
-#appName{
-    margin-left: 20px;
-    font-size: 30px;
-    font-weight: bold;
-    color: rgb(174, 85, 60);
-}
-#appName>span{
-     font-size: 50px;
 
+body {
+  overflow-x: hidden;
+  background-color: #f5f5f3;
+  font-family: 'Segoe UI', sans-serif;
 }
-.navTabs{
-    margin-left: 18px;
-    padding-left: 18px;
-    padding-right:20px;
-    width: 22vw;
-    height: 7vh;
-    background-color: rgb(85, 163, 180);
-    border-radius: 30px;
-    display: flex;
-    flex-direction: row;
-     justify-content: center;
-    align-items: center;
-    position: absolute;
-    left: -10vw;
-    transition: 1.5s;
-     
 
+/* ═══════════════════════════════
+   TOP HEADER
+═══════════════════════════════ */
+.topHeader {
+  width: 100vw;
+  height: 70px;
+  background-color: rgb(180, 183, 183);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3); /* FIX: was 5px 0 (right shadow) — now bottom shadow */
 }
-.navTabs>a{
-    text-decoration: none;
-    color: black;
+
+/* Left side of header */
+.firsthalf {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 100%;
+  flex: 1;
+  overflow: hidden; /* prevents nav from overflowing header */
 }
-.navTabs.navActive{
-     left: 18vw;
-    transition: 1.5s;
-   
-   
+
+/* ── Hamburger Button ── */
+/* FIX: was a div — now a <button> for accessibility */
+#humburMenus {
+  cursor: pointer;
+  width: 42px;
+  height: 42px;
+  min-width: 42px; /* FIX: was vw-based, broke on mobile */
+  background-color: rgb(233, 235, 237);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  border-radius: 8px;
+  margin-left: 12px;
+  box-shadow: 3px 3px 5px rgba(0,0,0,0.4);
+  border: none;
+  padding: 8px;
 }
-.navTab{
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    width: 5vw;
-    height: 5vh;
-    transform: skew(-20deg);
-    border-radius: 20px;
-    font-size: 18px;
-   
+
+.humburMenu {
+  width: 22px;
+  height: 3px;
+  border-radius: 50px;
+  background-color: #222;
+  transition: 0.3s;
 }
-.navTab:hover{
-    background-color: aqua;
+
+/* ── Logo + App Name ── */
+.logoset {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  z-index: 1;
+  background-color: rgb(180, 183, 183);
+  padding-right: 8px;
+  border-radius: 0 12px 12px 0;
 }
-.logoset{
-    background-color: rgb(180, 183, 183) ;
-    display: flex;
-    flex-direction: row;
-    justify-content: left;
-    align-items: center;
-     z-index: 1;
-     margin-right: 5px;
-     border-radius:0 20px  20px 0;
+
+.appLogo {
+  width: 48px;
+  height: 48px;
+  margin-left: 14px;
+  border-radius: 20%;
+  object-fit: cover;
 }
+
+#appName {
+  margin-left: 10px;
+  font-size: 26px;
+  font-weight: bold;
+  color: rgb(174, 85, 60);
+  white-space: nowrap;
+}
+
+#appName > span {
+  font-size: 40px;
+}
+
+/* ── Nav Tabs (slides in) ── */
+/* FIX: position absolute left:-300px so it slides in cleanly without covering logo */
+.navTabs {
+  padding: 0 18px;
+  height: 42px;
+  background-color: rgb(85, 163, 180);
+  border-radius: 30px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  position: absolute;
+  left: -300px; /* FIX: was -10vw, inconsistent with navActive's 18vw */
+  transition: left 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navTabs > a {
+  text-decoration: none;
+  color: black;
+}
+
+.navTabs.navActive {
+  left: 190px; /* sits just after the logoset */
+  transition: left 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navTab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+  transform: skew(-12deg); /* FIX: reduced from -20deg (too extreme) */
+  white-space: nowrap;
+  transition: background-color 0.2s;
+}
+
+.navTab:hover {
+  background-color: aqua;
+}
+
+/* ── Slogan ── */
 #slogan {
-    margin-left: 10px;
+  margin-left: 16px;
   position: relative;
   transform: translateX(0);
-  transition: transform 1.5s ease;
+  transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
 }
 
 #slogan.slogan_move {
-  transform: translateX(26vw);
-}
- 
-#slogan1{
-    font-size: 30px;
-    font-weight: bold;
-}
-#slogan2{
-     font-size: 20px;
-    margin-left: 60px;
-    font-weight: 500;
-}
-#slogan2>span{
-    opacity: 0;
-}
-#profile{
-    width: 75px;
-    height: 75px;
-    border-radius: 50%;
-    background-color: antiquewhite;
-    margin-right: 20px;
-    
-}
-.profile_details{
-    width: 20vw;
-    height: 100vh;
-    background-color: rgb(249, 248, 248);
-    position: absolute;
-    top: 0;
-    right: -20vw;
-    transition: 1.5s;
-    border-top-left-radius: 20px;
-    border-bottom-left-radius: 20px;
-    display: flex;
-    flex-direction: column;
-}
-.profile_details.profile-page{
-    right: 0;
-    transition: 1.5s;
-}
-.profile_details>center{
-    height: 100vh;
-    justify-content: space-between;
-     display: flex;
-     flex-direction: column;
-}
-.profile_details>center>p{
-    margin-bottom: 10px;
-}
-.profile_details>center>.profile_details_firsthalf>p{
-    font-size: 20px;
-    color: black;
-    margin-top:50px;
-    margin-bottom: 30px;
-}
-.profile_details>center>.profile_details_firsthalf>table{
-    margin-top: 50px;
-}
-#profile_Table{
-    border: 2px solid black;
-    border-collapse: collapse;
-}
-.UserName,.Email-Id,.mob_num,.loc{
-    padding: 10px;
-}
-.profile_details>center>.profile_details_firsthalf>button{
-    margin-top: 20px;
-    padding: 10px 20px 10px 20px;
-    border-radius: 20px;
-    background-color: rgb(6, 44, 31);
-    border: none;
-    color: white;
-}
-#right_arrow{
-    width:50px ;
-    height: 50px;
-    position: absolute;
-    right: 20px;
-    top: 5px;
-    border-radius: 40%;
-    
-}
-.intro_text{
-    width: 40vw;
-    height: 10vh;
-    margin-left: 7.5vw;
-    margin-top: 5vh;
-
-}
-.intro_text>h4{
-   font-size: 24px;
-    font-style: italic;
-    font-weight: 400;
-}
-.intro_text>p{
-   font-size: 24px;
-    font-style: italic;
-    font-weight: 400;
-    margin-left: 10vw;
-}
-.shopping_intro_page{
-    width: 83.3vw;
-    height: 60vh;
-    background-color: blanchedalmond;
-    border-radius:40px;
-    display: block;
-    background-image: url(../photos/home_background.jpg);
+  transform: translateX(220px); /* FIX: was 26vw — now fixed px so it doesn't over-shift */
 }
 
-.text1,.text2,.text3{
-    width: 22vw;
-    font-size: 25px;
-    padding: 15px;
-    border-radius: 10px;
-    background-color: rgb(45, 217, 160);
-    font-style: italic;
-    position: absolute;
-    margin-top: 9vh;
-    margin-left: 10vw;
-}
-.text2{
-    margin-top: 22vh;
-    margin-left: 25vw;
-}
-.text3{
-    margin-top: 35vh;
-    margin-left: 40vw;
+#slogan1 {
+  font-size: 26px;
+  font-weight: bold;
 }
 
-.shopping_intro_page>button{
-    width: 125px;
-    height: 45px;
-    border-radius: 20px;
-    background-color: rgb(15, 219, 250);
-    padding: 10px;
-    border: none;
-    font-style: italic;
-    font-size: 20px;
-    margin-top: 45vh;
-    margin-left: 55vw;
+#slogan2 {
+  font-size: 17px;
+  margin-left: 40px;
+  font-weight: 500;
 }
- 
-.second_half{
-    width: 100vw;
-    height: 43vh;
-    border-radius: 30px;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-evenly;
-    margin-top: 10vh;
-    margin-bottom: 7vh     ;
 
+#subslogan2 {
+  opacity: 0;
+  transition: opacity 1.2s;
+}
 
+/* ═══════════════════════════════
+   PROFILE
+═══════════════════════════════ */
+.profdiv {
+  position: relative;
+  display: flex;
+  align-items: center;
 }
-.rewards,.cards,.history{
-    width: 28vw;
-    height: 43vh;
-    background-color: rgb(203, 228, 186);
-    border-radius: 30px;
-    box-shadow: 4px 4px 4px rgb(88, 87, 87);
-    transition: .6s;
-    position: relative;
 
+#profile {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 16px;
+  cursor: pointer; /* FIX: was missing */
+  border: 2px solid transparent;
+  transition: border-color 0.2s;
 }
-.admin{
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center ;
-    margin-bottom: 2.5vh;
-    margin-left: 5vw;
-}
-.admin>img{
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-}
-.admin>p{
-    margin-left: 5px;
-    font-size: 20px;
-}
-.admin>p:hover{
-    text-decoration: underline;
-}
-#ofau{
-   font-size: 14px;
-   font-style: italic;
-   margin-left: 5px;
-   opacity: 0;
-   transition: 1s;
-}
-.rewards:hover,.cards:hover,.history:hover{
-    transform: translateY(-20px);
-    transition: .6s;
 
+#profile:hover {
+  border-color: rgb(85, 163, 180);
 }
-.rewards>img,.history>img,.cards>img{
-    width: 130px;
-    height: 130px;
-    border-radius: 50px;
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    box-shadow: 4px 4px 4px rgb(68, 67, 67);
+
+/* Slide-out profile panel */
+/* FIX: replaced <center> layout with flexbox; removed deprecated tag */
+.profile_details {
+  width: 280px;
+  height: 100vh;
+  background-color: #f9f8f8;
+  position: fixed; /* FIX: was absolute — causes scroll issues */
+  top: 0;
+  right: -300px; /* hidden off-screen */
+  transition: right 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  border-top-left-radius: 20px;
+  border-bottom-left-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+  z-index: 1000;
 }
-.rewards>p,.history>p,.cards>p{
-    font-size: 27px;
-    font-style: italic;
-    position: absolute;
-    top: 150px;
-    left: 130px;
+
+.profile_details.profile-page {
+  right: 0;
 }
-.rewards>h6,.history>h6,.cards>h6{
-    font-size: 27px;
-    font-style: italic;
-    font-weight: 100;
-    position: absolute;
-    top: 190px;
-    left: 30px;
+
+.profile_inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 20px 0;
 }
-#click{
-     font-size: 27px;
-    font-style: italic;
-    font-weight: 100;
-     position: absolute;
-    top: 243px;
-    left: 260px;
+
+/* Back arrow as a proper button */
+#right_arrow {
+  width: 36px;
+  height: 36px;
+  align-self: flex-start;
+  border: none;
+  background: rgba(0,0,0,0.07);
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
 }
-#t-o-a-m{
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    position: absolute;
-    top: 230px;
-    left: 340px;
-     transition: .5s;
+
+#right_arrow:hover {
+  background: rgba(0,0,0,0.15);
 }
-#t-o-a-m:hover{
-    transition: .5s;
-    transform: rotate(360deg);
+
+.panel_title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #222;
+  margin: 30px 0 20px;
+}
+
+#profile_Table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 2px solid #ccc;
+}
+
+#profile_Table tr {
+  border-bottom: 1px solid #ddd;
+}
+
+.label_cell {
+  padding: 10px 12px;
+  font-weight: 600;
+  font-size: 13px;
+  color: #555;
+  background: #f0f0ee;
+  width: 45%;
+}
+
+.value_cell {
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #222;
+}
+
+.logout_btn {
+  margin-top: 24px;
+  padding: 10px 28px;
+  border-radius: 20px;
+  background-color: rgb(6, 44, 31);
+  border: none;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.logout_btn:hover {
+  background-color: rgb(10, 70, 48);
+}
+
+.copyright {
+  text-align: center;
+  font-size: 12px;
+  color: #888;
+  padding: 16px;
+}
+
+/* ═══════════════════════════════
+   INTRO TEXT
+═══════════════════════════════ */
+.intro_text {
+  margin: 40px 0 20px 7.5vw;
+}
+
+.intro_text > h4 {
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 400;
+  color: #333;
+}
+
+.intro_text > p {
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 400;
+  margin-left: 8vw;
+  color: #555;
+}
+
+/* ═══════════════════════════════
+   HERO BANNER
+   FIX: text chips used position:absolute inside non-positioned parent
+        — now properly positioned inside a flex column container
+═══════════════════════════════ */
+.shopping_intro_page {
+  width: 83.3vw;
+  height: 60vh;
+  margin: 0 auto;
+  border-radius: 40px;
+  background-color: blanchedalmond;
+  background-image: url(../photos/home_background.jpg);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px 50px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero_texts {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.hero_chip {
+  font-size: 22px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background-color: rgba(45, 217, 160, 0.88);
+  font-style: italic;
+  backdrop-filter: blur(4px);
+  max-width: 50vw;
+}
+
+/* FIX: staggered left indents replace the absolute positioning */
+.text2 { margin-left: 8vw; }
+.text3 { margin-left: 16vw; }
+
+.shop_btn {
+  align-self: flex-end;
+  width: 130px;
+  height: 46px;
+  border-radius: 23px;
+  background-color: rgb(15, 219, 250);
+  border: none;
+  font-style: italic;
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.shop_btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* ═══════════════════════════════
+   FEATURE CARDS
+═══════════════════════════════ */
+.second_half {
+  width: 92vw;
+  margin: 60px auto 40px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  gap: 20px;
+}
+
+/* FIX: renamed to .feature_card to avoid selecting all three separately with duplicate rules */
+.feature_card {
+  flex: 1;
+  min-height: 300px;
+  background-color: rgb(203, 228, 186);
+  border-radius: 30px;
+  box-shadow: 4px 4px 10px rgba(88, 87, 87, 0.5);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  position: relative;
+  cursor: pointer; /* FIX: was missing */
+  overflow: hidden;
+}
+
+.feature_card:hover {
+  transform: translateY(-18px);
+  box-shadow: 6px 14px 24px rgba(88, 87, 87, 0.4);
+}
+
+.feature_card > img:first-child {
+  width: 120px;
+  height: 120px;
+  border-radius: 40px;
+  position: absolute;
+  top: 16px;
+  left: 14px;
+  box-shadow: 3px 3px 8px rgba(68, 67, 67, 0.5);
+  object-fit: cover;
+}
+
+.feature_card > p {
+  font-size: 22px;
+  font-style: italic;
+  position: absolute;
+  top: 145px;
+  left: 130px;
+  right: 10px;
+}
+
+.feature_card > h6 {
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 400;
+  position: absolute;
+  top: 185px;
+  left: 20px;
+  right: 10px;
+}
+
+/* FIX: was duplicate id="click" and id="t-o-a-m" on every card — changed to classes */
+.card_cta {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.click_label {
+  font-size: 22px;
+  font-style: italic;
+  color: #444;
+}
+
+.spin_icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  transition: transform 0.5s ease;
+  cursor: pointer;
+  object-fit: cover;
+}
+
+.spin_icon:hover {
+  transform: rotate(360deg);
+}
+
+/* ═══════════════════════════════
+   ADMIN LINK
+═══════════════════════════════ */
+.admin_link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.admin {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+  gap: 8px;
+}
+
+.admin > img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+#adminname {
+  font-size: 18px;
+  font-weight: 600;
+  color: #444;
+  cursor: pointer;
+  transition: text-decoration 0.2s;
+}
+
+#adminname:hover {
+  text-decoration: underline;
+}
+
+/* FIX: was <h6>, replaced with <span> — don't use heading tags for labels */
+#ofau {
+  font-size: 13px;
+  font-style: italic;
+  color: #777;
+  opacity: 0;
+  transition: opacity 1s;
 }

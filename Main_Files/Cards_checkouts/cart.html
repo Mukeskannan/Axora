@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AXORA – Cart & Checkout</title>
+  <link rel="icon" type="image/jpg" href="../photos/axora logo.jpg">
+  <link rel="stylesheet" href="cart.css">
+</head>
+
+<body>
+
+  <!-- ── Header ── -->
+  <header class="topHeader">
+    <div class="firsthalf">
+      <div class="logoset">
+        <button id="humburMenus" aria-label="Toggle navigation">
+          <div class="humburMenu"></div>
+          <div class="humburMenu"></div>
+          <div class="humburMenu"></div>
+        </button>
+        <img class="appLogo" src="../photos/axora logo.jpg" alt="Axora Logo">
+        <p id="appName"><span>A</span>xora</p>
+      </div>
+
+      <nav class="navTabs" aria-label="Main navigation">
+        <div class="navTab" onclick="window.location.href='../home/home.html'">Home</div>
+        <div class="navTab">About</div>
+        <div class="navTab" onclick="window.location.href='../Shopping/shop.html'">Product</div>
+        <div class="navTab">Contact</div>
+      </nav>
+
+      <div id="slogan">
+        <p id="slogan1">AXORA –</p>
+        <p id="slogan2">Bring Nature Back <span id="subslogan2">to Your Kitchen</span></p>
+      </div>
+    </div>
+
+    <div class="header_right">
+      <div class="profdiv">
+        <img id="profile" src="../photos/profile_image.jpg" alt="User profile">
+        <div class="profile_details" role="dialog" aria-label="User profile panel">
+          <div class="profile_inner">
+            <button id="right_arrow" aria-label="Close profile panel">&#8592;</button>
+            <p class="panel_title">User Profile</p>
+            <table id="profile_Table">
+              <tr><td class="label_cell">User Name</td><td class="value_cell" id="val_name"></td></tr>
+              <tr><td class="label_cell">Email</td><td class="value_cell" id="val_email"></td></tr>
+              <tr><td class="label_cell">Mobile</td><td class="value_cell" id="val_mob"></td></tr>
+              <tr><td class="label_cell">Location</td><td class="value_cell" id="val_loc"></td></tr>
+            </table>
+            <button class="logout_btn" onclick="logout()">Log Out</button>
+          </div>
+          <p class="copyright">© 2025 Axora. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Checkout Steps Indicator ── -->
+  <div class="steps_bar">
+    <div class="step active" id="step_ind_1">
+      <div class="step_circle">1</div>
+      <span>Cart</span>
+    </div>
+    <div class="step_line"></div>
+    <div class="step" id="step_ind_2">
+      <div class="step_circle">2</div>
+      <span>Address</span>
+    </div>
+    <div class="step_line"></div>
+    <div class="step" id="step_ind_3">
+      <div class="step_circle">3</div>
+      <span>Payment</span>
+    </div>
+    <div class="step_line"></div>
+    <div class="step" id="step_ind_4">
+      <div class="step_circle">4</div>
+      <span>Confirm</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       STEP 1 — CART REVIEW
+  ══════════════════════════════ -->
+  <div class="step_page" id="page_1">
+    <div class="cart_layout">
+
+      <!-- Left: Cart Items -->
+      <div class="cart_items_col">
+        <h2 class="col_title">Your Cart <span id="cart_item_count"></span></h2>
+
+        <div id="cartItemsList">
+          <!-- injected by JS -->
+        </div>
+
+        <!-- Empty cart state -->
+        <div class="empty_cart" id="emptyCart" style="display:none;">
+          <div class="empty_cart_icon">🛒</div>
+          <h3>Your cart is empty</h3>
+          <p>Add some bamboo goodness from the shop!</p>
+          <button onclick="window.location.href='../Shopping/shop.html'">Browse Products</button>
+        </div>
+      </div>
+
+      <!-- Right: Order Summary -->
+      <div class="summary_col">
+        <div class="summary_card">
+          <h2 class="col_title">Order Summary</h2>
+
+          <div class="summary_row"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+          <div class="summary_row"><span>Delivery</span><span id="delivery_fee">₹49</span></div>
+          <div class="summary_row reward_row">
+            <span>🎁 Reward discount</span>
+            <span id="reward_discount" class="discount_val">−₹0</span>
+          </div>
+          <div class="summary_divider"></div>
+          <div class="summary_row total_row">
+            <span>Total</span>
+            <span id="grand_total">₹0</span>
+          </div>
+
+          <div class="reward_info" id="rewardInfo">
+            You'll earn <strong id="earnPoints">0</strong> reward points on this order!
+          </div>
+
+          <button class="proceed_btn" id="proceedBtn" onclick="goToStep(2)">
+            Proceed to Address →
+          </button>
+
+          <button class="continue_shop_btn" onclick="window.location.href='../Shopping/shop.html'">
+            ← Continue Shopping
+          </button>
+        </div>
+
+        <!-- Promo code -->
+        <div class="promo_card">
+          <p class="promo_label">Have a promo code?</p>
+          <div class="promo_row">
+            <input type="text" id="promoInput" placeholder="Enter code" oninput="this.value=this.value.toUpperCase()">
+            <button onclick="applyPromo()">Apply</button>
+          </div>
+          <p class="promo_msg" id="promoMsg"></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       STEP 2 — DELIVERY ADDRESS
+  ══════════════════════════════ -->
+  <div class="step_page" id="page_2" style="display:none;">
+    <div class="form_layout">
+      <div class="form_card">
+        <h2 class="col_title">Delivery Address</h2>
+
+        <div class="form_grid">
+          <div class="form_group">
+            <label for="f_name">First name *</label>
+            <input type="text" id="f_name" placeholder="Arjun">
+          </div>
+          <div class="form_group">
+            <label for="l_name">Last name *</label>
+            <input type="text" id="l_name" placeholder="Kumar">
+          </div>
+          <div class="form_group full">
+            <label for="addr_line1">Address line 1 *</label>
+            <input type="text" id="addr_line1" placeholder="House no, Street name">
+          </div>
+          <div class="form_group full">
+            <label for="addr_line2">Address line 2</label>
+            <input type="text" id="addr_line2" placeholder="Area, Landmark (optional)">
+          </div>
+          <div class="form_group">
+            <label for="city">City *</label>
+            <input type="text" id="city" placeholder="Kanchipuram">
+          </div>
+          <div class="form_group">
+            <label for="state">State *</label>
+            <input type="text" id="state" placeholder="Tamil Nadu">
+          </div>
+          <div class="form_group">
+            <label for="pincode">Pincode *</label>
+            <input type="text" id="pincode" placeholder="631501" maxlength="6">
+          </div>
+          <div class="form_group">
+            <label for="phone">Mobile number *</label>
+            <input type="tel" id="phone" placeholder="9876543210" maxlength="10">
+          </div>
+          <div class="form_group full">
+            <label for="delivery_notes">Delivery notes</label>
+            <input type="text" id="delivery_notes" placeholder="e.g. Leave at door, call before delivery">
+          </div>
+        </div>
+
+        <div class="form_actions">
+          <button class="back_btn" onclick="goToStep(1)">← Back</button>
+          <button class="proceed_btn" onclick="validateAddress()">Proceed to Payment →</button>
+        </div>
+      </div>
+
+      <!-- Mini summary on right -->
+      <div class="mini_summary">
+        <h3>Order total</h3>
+        <p class="mini_total" id="mini_total_2">₹0</p>
+        <p class="mini_items" id="mini_items_2"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       STEP 3 — PAYMENT
+  ══════════════════════════════ -->
+  <div class="step_page" id="page_3" style="display:none;">
+    <div class="form_layout">
+      <div class="form_card">
+        <h2 class="col_title">Payment Method</h2>
+
+        <div class="payment_options">
+          <!-- COD -->
+          <label class="payment_option">
+            <input type="radio" name="payment" value="cod" checked onchange="switchPayment(this.value)">
+            <div class="payment_option_body">
+              <span class="pay_icon">💵</span>
+              <div>
+                <strong>Cash on Delivery</strong>
+                <p>Pay when your order arrives</p>
+              </div>
+            </div>
+          </label>
+
+          <!-- UPI -->
+          <label class="payment_option">
+            <input type="radio" name="payment" value="upi" onchange="switchPayment(this.value)">
+            <div class="payment_option_body">
+              <span class="pay_icon">📱</span>
+              <div>
+                <strong>UPI</strong>
+                <p>GPay, PhonePe, Paytm, BHIM</p>
+              </div>
+            </div>
+          </label>
+
+          <!-- Card -->
+          <label class="payment_option">
+            <input type="radio" name="payment" value="card" onchange="switchPayment(this.value)">
+            <div class="payment_option_body">
+              <span class="pay_icon">💳</span>
+              <div>
+                <strong>Debit / Credit Card</strong>
+                <p>Visa, Mastercard, RuPay</p>
+              </div>
+            </div>
+          </label>
+        </div>
+
+        <!-- UPI fields (shown when UPI selected) -->
+        <div class="payment_fields" id="upi_fields" style="display:none;">
+          <div class="form_group">
+            <label for="upi_id">UPI ID *</label>
+            <input type="text" id="upi_id" placeholder="yourname@upi">
+          </div>
+        </div>
+
+        <!-- Card fields (shown when card selected) -->
+        <div class="payment_fields" id="card_fields" style="display:none;">
+          <div class="form_group full">
+            <label for="card_number">Card number *</label>
+            <input type="text" id="card_number" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)">
+          </div>
+          <div class="form_grid" style="margin-top:0;">
+            <div class="form_group">
+              <label for="card_expiry">Expiry *</label>
+              <input type="text" id="card_expiry" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)">
+            </div>
+            <div class="form_group">
+              <label for="card_cvv">CVV *</label>
+              <input type="password" id="card_cvv" placeholder="•••" maxlength="3">
+            </div>
+            <div class="form_group full">
+              <label for="card_name">Name on card *</label>
+              <input type="text" id="card_name" placeholder="ARJUN KUMAR">
+            </div>
+          </div>
+        </div>
+
+        <div class="form_actions">
+          <button class="back_btn" onclick="goToStep(2)">← Back</button>
+          <button class="proceed_btn" onclick="validatePayment()">Review Order →</button>
+        </div>
+      </div>
+
+      <div class="mini_summary">
+        <h3>Order total</h3>
+        <p class="mini_total" id="mini_total_3">₹0</p>
+        <p class="mini_items" id="mini_items_3"></p>
+        <div class="secure_badge">🔒 Secure checkout</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       STEP 4 — CONFIRM & PLACE ORDER
+  ══════════════════════════════ -->
+  <div class="step_page" id="page_4" style="display:none;">
+    <div class="confirm_layout">
+
+      <div class="confirm_card">
+        <h2 class="col_title">Review Your Order</h2>
+
+        <!-- Items preview -->
+        <div class="confirm_section">
+          <h4>Items</h4>
+          <div id="confirmItems"></div>
+        </div>
+
+        <div class="confirm_divider"></div>
+
+        <!-- Address preview -->
+        <div class="confirm_section">
+          <h4>Delivering to</h4>
+          <p id="confirmAddress" class="confirm_text"></p>
+        </div>
+
+        <div class="confirm_divider"></div>
+
+        <!-- Payment preview -->
+        <div class="confirm_section">
+          <h4>Payment</h4>
+          <p id="confirmPayment" class="confirm_text"></p>
+        </div>
+
+        <div class="confirm_divider"></div>
+
+        <!-- Price breakdown -->
+        <div class="confirm_section">
+          <div class="summary_row"><span>Subtotal</span><span id="conf_subtotal"></span></div>
+          <div class="summary_row"><span>Delivery</span><span id="conf_delivery"></span></div>
+          <div class="summary_row"><span>Discount</span><span id="conf_discount" class="discount_val"></span></div>
+          <div class="summary_row total_row"><span>Total</span><span id="conf_total"></span></div>
+        </div>
+
+        <div class="form_actions">
+          <button class="back_btn" onclick="goToStep(3)">← Back</button>
+          <button class="place_order_btn" id="placeOrderBtn" onclick="placeOrder()">
+            Place Order 🎋
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       ORDER SUCCESS SCREEN
+  ══════════════════════════════ -->
+  <div class="step_page" id="page_success" style="display:none;">
+    <div class="success_wrap">
+      <div class="success_icon">✅</div>
+      <h2>Order Placed!</h2>
+      <p class="success_sub">Thank you for choosing Axora. Your bamboo essentials are on their way.</p>
+      <div class="order_id_box">
+        Order ID: <strong id="successOrderId"></strong>
+      </div>
+      <div class="success_actions">
+        <button onclick="window.location.href='../orders/orders.html'">Track My Order</button>
+        <button class="outline_btn" onclick="window.location.href='../Shopping/shop.html'">Shop More</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Toast ── -->
+  <div class="toast" id="toast"></div>
+
+  <script src="cart.js"></script>
+</body>
+</html>

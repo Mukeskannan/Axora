@@ -2,140 +2,142 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AXORA</title>
-    <link rel="icon" type="image/jpg" href="../photos/axora logo.jpg">
-    <link rel="stylesheet" href="home.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AXORA</title>
+  <link rel="icon" type="image/jpg" href="../photos/axora logo.jpg">
+  <link rel="stylesheet" href="home.css">
 </head>
 
 <body>
-    <!-- Main Whole page div -->
-    
 
-    
-        <!--  Top Header -->
-        <div class="topHeader">
-            <div class="firsthalf">
-            <!-- Hamburger Menu -->
-             <div class="logoset">
-            <div id="humburMenus">
-                <div class="humburMenu"></div>
-                <div class="humburMenu"></div>
-                <div class="humburMenu"></div>
-            </div>
-        
-            <!-- App Logo -->
-            <img class="appLogo" src="../photos/axora logo.jpg" alt="App Logo">
+  <!-- Top Header -->
+  <header class="topHeader">
+    <div class="firsthalf">
 
-            <!-- App Name -->
-             <p id="appName"><span>A</span>xora</p>
-             </div>
+      <!-- Logo set: hamburger + logo + name -->
+      <div class="logoset">
+        <button id="humburMenus" aria-label="Toggle navigation">
+          <div class="humburMenu"></div>
+          <div class="humburMenu"></div>
+          <div class="humburMenu"></div>
+        </button>
+        <img class="appLogo" src="../photos/axora logo.jpg" alt="Axora Logo">
+        <p id="appName"><span>A</span>xora</p>
+      </div>
 
-              <!-- NaveTab -->
-              <div class="navTabs">
-                <div class="navTab" id="Home">Home</div>
-                <div class="navTab" id="About">About</div>
-               <a href="../Shopping/shop.html"><div class="navTab" id="Product">Product</div></a>
-                <div class="navTab" id="Contact">Contact</div>
-              </div>
+      <!-- Nav Tabs (slides in on hamburger click) -->
+      <nav class="navTabs" aria-label="Main navigation">
+        <div class="navTab" id="Home">Home</div>
+        <div class="navTab" id="About">About</div>
+        <a href="../Shopping/shop.html"><div class="navTab" id="Product">Product</div></a>
+        <div class="navTab" id="Contact">Contact</div>
+      </nav>
 
-              <!-- Slogan -->
-               <div id="slogan">
-                <p id="slogan1">AXORA – </p>
-                <p id="slogan2">Bring Nature Back <span id="subslogan2">to Your Kitchen</span></p>
-               </div>
+      <!-- Slogan -->
+      <div id="slogan">
+        <p id="slogan1">AXORA –</p>
+        <p id="slogan2">Bring Nature Back <span id="subslogan2">to Your Kitchen</span></p>
+      </div>
+
+    </div>
+
+    <!-- Profile Image + Slide-out Panel -->
+    <div class="profdiv">
+      <img id="profile" src="../photos/profile_image.jpg" alt="User profile" title="View profile">
+
+      <div class="profile_details" role="dialog" aria-label="User profile panel">
+        <div class="profile_inner">
+          <button id="right_arrow" aria-label="Close profile panel">&#8592;</button>
+          <p class="panel_title">User Profile</p>
+
+          <table id="profile_Table">
+            <tr>
+              <td class="label_cell">User Name</td>
+              <td class="value_cell" id="val_name"></td>
+            </tr>
+            <tr>
+              <td class="label_cell">Email</td>
+              <td class="value_cell" id="val_email"></td>
+            </tr>
+            <tr>
+              <td class="label_cell">Mobile</td>
+              <td class="value_cell" id="val_mob"></td>
+            </tr>
+            <tr>
+              <td class="label_cell">Location</td>
+              <td class="value_cell" id="val_loc"></td>
+            </tr>
+          </table>
+
+          <button class="logout_btn" onclick="logout()">Log Out</button>
         </div>
-               <!--profile Image-->
-               <div class="profdiv">
-               <img id="profile" src="../photos/profile_image.jpg" alt="">
-               <div class="profile_details">
-            <center>
-               <div class="profile_details_firsthalf">
-                 <img src="../photos/right arrow.png" id="right_arrow" alt=""><p>User Profile</p>
-                <table id="profile_Table" border="2px",>
-                    <tr>
-                        <td class="UserName">User Name</td>
-                        <td></td>
-                    </tr>
-                    <tr>
-                        <td class="Email-Id">Email-Id</td>
-                        <td>    </td>
-                    </tr>
-                    <tr>
-                        <td class="mob_num">Mobile Number</td>
-                        <td></td>
-                    </tr>
-                    <tr>
-                        <td class="loc">Location</td>
-                        <td></td>
-                    </tr>
-                </table>
-                <button onclick="logout()">Log Out</button>
-               </div>
-               <p>© 2025 Axora. All rights reserved.</p>
-            </center>
-                
-                </div>
-        </div>
-               
-        </div>
-        <!--Intro Text-->
-        <div class="intro_text">
-            <h4>Welcome to Axora-></h4>
-            <p>Together, We make eco-living elegant!</p>
-        </div>
-        <!-- shopping intro page-->
-       <center> <div class="shopping_intro_page">
-        
-        <div class="text1">Minimal. Elegant. Sustainable --</div>
-        <div class="text2">Make your Home more natural!</div>
-        <div class="text3">Step into the world of Axora /\></div>
-        <button onclick="shop()">Shop Now</button>
-       </div>
-         <!-- second half with history rewards cards-->
-          <div class="second_half">
-            <!--Rewards page-->
-            <div class="rewards">
-                <img src="../photos/reward points.jpg" alt="">
-                <p>Gain Your Reward Points!</p>
-                <h6>For Every Order On Axora</h6>
-                <div id="click">Click</div>
-                <img src="../photos/t-o-a-m.jpg" alt="" id="t-o-a-m">
+        <p class="copyright">© 2025 Axora. All rights reserved.</p>
+      </div>
+    </div>
+  </header>
 
-            </div>
-             <!--Adding cards page-->
-            <div class="cards">
-                <img src="../photos/cardsimg.jpg" alt="">
-                <p>Your Axora essentials are</p>
-                <h6>ready now — order!</h6>
-                <div id="click">Click</div>
-                <img src="../photos/t-o-a-m.jpg" alt="" id="t-o-a-m">
+  <!-- Intro Text -->
+  <div class="intro_text">
+    <h4>Welcome to Axora &rarr;</h4>
+    <p>Together, we make eco-living elegant!</p>
+  </div>
 
-            </div>
-             <!--history page-->
-            <div class="history">
-                <img src="../photos/history logo.jpg" alt="">
-                <p>View History Of Your</p>
-                <h6>Order On Axora!</h6>
-                <div id="click">Click</div>
-                <img src="../photos/t-o-a-m.jpg" alt="" id="t-o-a-m">
+  <!-- Hero Banner -->
+  <div class="shopping_intro_page">
+    <div class="hero_texts">
+      <div class="hero_chip text1">Minimal. Elegant. Sustainable —</div>
+      <div class="hero_chip text2">Make your Home more natural!</div>
+      <div class="hero_chip text3">Step into the world of Axora ›</div>
+    </div>
+    <button class="shop_btn" onclick="shop()">Shop Now</button>
+  </div>
 
-            </div>
-          </div>
-         <a href="../admin/login.html">
-             <div class="admin">
-            <img src="../photos/adminpage.jpg" alt="AdminImage">
-            <p id="adminname">ADMIN</p>
-            <h6 id="ofau">only for admin use</h6>
-            
-          </div>
-         </a>
-          </center>
-          
-    
-    
+  <!-- Feature Cards: Rewards / Cart / History -->
+  <div class="second_half">
+
+    <div class="feature_card rewards" role="button" tabindex="0" aria-label="Reward points">
+      <img src="../photos/reward points.jpg" alt="Reward points">
+      <p>Gain Your Reward Points!</p>
+      <h6>For every order on Axora</h6>
+      <div class="card_cta">
+        <span class="click_label">Click</span>
+        <img src="../photos/t-o-a-m.jpg" alt="" class="spin_icon">
+      </div>
+    </div>
+
+    <div class="feature_card cards" role="button" tabindex="0" aria-label="Your saved cards">
+      <img src="../photos/cardsimg.jpg" alt="Cards">
+      <p>Your Axora essentials are</p>
+      <h6>ready now — order!</h6>
+      <div class="card_cta">
+        <span class="click_label">Click</span>
+        <img src="../photos/t-o-a-m.jpg" alt="" class="spin_icon">
+      </div>
+    </div>
+
+    <div class="feature_card history" role="button" tabindex="0" aria-label="Order history">
+      <img src="../photos/history logo.jpg" alt="Order history">
+      <p>View History Of Your</p>
+      <h6>Order On Axora!</h6>
+      <div class="card_cta">
+        <span class="click_label">Click</span>
+        <img src="../photos/t-o-a-m.jpg" alt="" class="spin_icon">
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Admin Link -->
+  <a href="../admin/login.html" class="admin_link">
+    <div class="admin">
+      <img src="../photos/adminpage.jpg" alt="Admin">
+      <p id="adminname">ADMIN</p>
+      <span id="ofau">only for admin use</span>
+    </div>
+  </a>
+
+  <script src="home.js"></script>
 </body>
 
 </html>
-<script src="home.js"></script>
